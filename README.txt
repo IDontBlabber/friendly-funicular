@@ -6,7 +6,7 @@ Every page is a separate HTML file (no # navigation):
   index.html                      Home
   about.html                      About Us
   projects.html                   All projects
-  gallery.html                    Gallery (video gallery: gallery.html#videos)
+  gallery.html                    Gallery (video gallery: gallery#videos)
   contact.html                    Contact
   privacy-policy.html             Privacy Policy
   sri-krishna-kuteera.html        one page per project:
@@ -22,10 +22,12 @@ FILES
   assets/app.js        site scripts (linked from every page)
   assets/videos.css    styling for videos/index.html
   assets/images/       logo, favicon and photos
-  sitemap.xml, robots.txt, .nojekyll
+  sitemap.xml, robots.txt, vercel.json
 
-All links are relative, so the site also opens straight from the folder (double-click index.html)
-and works on any host or sub-folder.
+vercel.json turns on clean URLs: on Vercel the address bar shows /about, /projects,
+/sri-shiva-kuteera (never .html), and /videos opens the video page. The sitemap and canonical
+tags already use these clean addresses. The links inside the pages keep .html so the files
+also work when opened locally (double-click index.html or VS Code Live Server).
 
 BEFORE GOING LIVE
   1. Copy your videos into the "videos" folder (keep the index.html inside it):

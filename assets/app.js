@@ -1,5 +1,6 @@
 
 /* ---------- Supplied local photographs (embedded) ---------- */
+const P2=Array.from({length:11},(_,i)=>'assets/images/ranga-phase2-'+(i+1)+'.jpg');
 const ROUTE=document.body.dataset.route||'home';
 const IMG={ranga:'assets/images/ranga.jpg',vishnu:'assets/images/vishnu.jpg',krishna:'assets/images/krishna.jpg',rama:'assets/images/rama.jpg',plots:'assets/images/plots.webp',reception:'assets/images/reception.jpg',logo:'assets/images/logo.png',logow:'assets/images/logo-white.png'};
 /* ---------- Original site data (kept verbatim) ---------- */
@@ -43,10 +44,10 @@ const P=[
  gal:F(['b68cba7d7cf24148a5518aa8263d0522','4b9e914dc51746edbed9948209eb1cfa','3b410ffac9a043c7bc30b2bd707922df','29b65f39dd79475a9e4e8a426d2cc423','20b0eb5a63a444929299cc619779c139','41e00ed3172a47b3b53793e032c428d3']),
  legal:['Crystal clear paperwork for hassle-free registration','Ready-to-construct plotted development'],
  about:['About Chikkaballapura','Chikkaballapura is a newly carved district out of Kolar in the southern part of the state, which has the potential to be a Greater Bengaluru. Chikkaballapur is the commercial hub for the silk industry. It’s the second largest district practicing sericulture with the average cocoon production higher than the state average. The region is also known for the variety of fruits and vegetables that it produces, including grapes, mango, pomegranate, tomato, potato, carrot and brinjal. As per a study, 40% of Bangalore’s required fruits, vegetables and flowers are supplied by Chikkaballapura.','Water sources: the rivers Papagni, Chitravathi and Pinakini.']},
-{id:'srirangakuteeraphase2',n:'Sri Ranga Kuteera – Phase 2',loc:'Chikkaballapura',img:IMG.ranga,detailImg:IMG.ranga,acre:'9.18 Acres',ap:'CUDA Approved with E-Khata',
+{id:'srirangakuteeraphase2',n:'Sri Ranga Kuteera – Phase 2',loc:'Chikkaballapura',img:P2[0],detailImg:P2[1],acre:'9.18 Acres',ap:'CUDA Approved with E-Khata',
  t:'A New Chapter of Trust, Growth & Opportunity',tag:'Continuing the Legacy of Trust. Creating New Landmarks for the Future.',
  ov:['Following the grand success of Sri Ranga Kuteera Phase 1, Charigan Group is proud to announce the launch of Sri Ranga Kuteera Phase 2, continuing our commitment to delivering premium residential plotted developments with quality infrastructure, transparent documentation and lasting investment value.','Spread across 9.18 acres, this thoughtfully planned residential development features 141 beautifully designed plots, offering an ideal opportunity for those aspiring to build their dream home or make a promising investment for the future.','Located in the growing region of Chikkaballapura, Sri Ranga Kuteera Phase 2 carries forward the vision and development standards established in Phase 1, combining peaceful surroundings, well-planned layouts and convenient connectivity.','The project is CUDA Approved with E-Khata, reflecting Charigan Group’s commitment to regulatory compliance, transparent documentation and customer confidence.'],
- am:[],near:[],gal:[],noPlan:1,
+ am:[],near:[],gal:P2,noPlan:1,
  hl:[['Total Project Extent','9.18 Acres'],['Thoughtfully Planned','141 Plots'],['Approval','CUDA Approved'],['Documentation','E-Khata']],
  facts:[['Project Extent','9.18 Acres'],['Plots','141 Thoughtfully Planned Plots'],['Location','Chikkaballapura'],['Approval','CUDA Approved'],['Documentation','E-Khata'],['Developer','Charigan Group']],
  legal:['Crystal clear paperwork for hassle-free registration','Thoughtfully planned plotted development']},
@@ -119,7 +120,7 @@ const pimg=(p,w)=>SZ(p.img,w);
 const pcard=(p,i,long)=>`<a class="cd rv" style="--i:${i%3}" href="#${p.id}"><div class="ph"><img src="${pimg(p,1100)}" alt="${p.n}" loading="lazy" decoding="async">${isSold(p)?'<span class="chip chip-tl">Sold Out</span>':''}${p.acre?`<span class="chip">${p.acre}</span>`:''}</div><div class="bd"><h3>${p.n}</h3><p class="sub">${p.t}</p><p>${p.loc}<br>${p.ap}</p>${long?`<p class="ex">${[].concat(p.ov)[0]}</p>`:''}<span class="km">Know More <span class="ar">→</span></span></div></a>`;
 const opt='<option value=""></option>'+PA.map(p=>`<option>${p.n}</option>`).join('');
 let fid=0;
-const form=t=>{const k=++fid;return`<form class="fm" novalidate><h3>${t}</h3><div class="r2"><label class="fld"><input name="fn" placeholder=" " required autocomplete="given-name"><span>First name <i class="req">*</i></span></label><label class="fld"><input name="ln" placeholder=" " autocomplete="family-name"><span>Last name</span></label></div><div class="r2"><label class="fld"><input name="ph" type="tel" placeholder=" " required autocomplete="tel"><span>Phone <i class="req">*</i></span></label><label class="fld"><input name="em" type="email" placeholder=" " autocomplete="email"><span>Email</span></label></div><label class="fld sel"><select name="pr" aria-label="Preferred project">${opt.replace('<option value=""></option>','<option value="">Select a project</option>')}</select><span>Preferred project</span></label><label class="fld"><textarea name="msg" rows="3" placeholder=" "></textarea><span>Message</span></label><button class="btn" type="submit">Submit <span class="ar">→</span></button><p class="note">Submitting opens your email app addressed to our sales team. We use your details only to respond to your enquiry.</p></form>`};
+const form=t=>{const k=++fid;return`<form class="fm" novalidate><h3>${t}</h3><div class="r2"><label class="fld"><input name="fn" placeholder=" " required autocomplete="given-name"><span>First name <i class="req">*</i></span></label><label class="fld"><input name="ln" placeholder=" " autocomplete="family-name"><span>Last name</span></label></div><div class="r2"><label class="fld"><input name="ph" type="tel" placeholder=" " required autocomplete="tel"><span>Phone <i class="req">*</i></span></label><label class="fld"><input name="em" type="email" placeholder=" " autocomplete="email"><span>Email</span></label></div><label class="fld sel"><select name="pr" aria-label="Preferred project">${opt.replace('<option value=""></option>','<option value="">Select a project</option>')}</select><span>Preferred project</span></label><label class="fld"><textarea name="msg" rows="3" placeholder=" "></textarea><span>Message</span></label><button class="btn" type="submit">Submit <span class="ar">→</span></button><p class="note">Submitting opens WhatsApp with your details already written, ready to send to our sales team. We use your details only to respond to your enquiry.</p></form>`};
 const sh=(eb,t,sub,cls='')=>`<div class="sh ${cls} rv">${eb?`<span class="eyebrow">${eb}</span>`:''}<h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div>`;
 const contactBlock=()=>`<div class="contact-list"><div><small>Talk to sales</small><a href="${TELH}">${TEL}</a></div><div><small>Email</small><a href="mailto:${MAIL}">${MAIL}</a></div><div><small>WhatsApp</small><a href="${WA}" target="_blank" rel="noopener">Chat with us</a></div></div>`;
 const enquiry=(t,sub,ft='Learn More',eb='Enquire')=>`<section class="sec bg-ivory" id="enq"><div class="wrap"><div class="enq rv"><div class="enq-l">${TOPO}<span class="eyebrow" style="position:relative">${eb}</span><h2 style="position:relative">${t}</h2><p class="lead" style="position:relative">${sub}</p>${contactBlock()}</div><div class="enq-r">${form(ft)}</div></div></div></section>`;
@@ -328,7 +329,7 @@ document.addEventListener('click',e=>{
  if(h[0]==='#'){const id=decodeURIComponent(h.slice(1)),el=document.getElementById(id);if(el){e.preventDefault();glide(yOf(el));history.pushState(null,'',h);closeMenus()}return}
  if(/^(mailto:|tel:|sms:|javascript:)/i.test(h))return;
  const u=new URL(a.href);if(u.protocol!==location.protocol||u.host!==location.host)return;
- const nz=p=>p.replace(/index\.html$/,'');
+ const nz=p=>p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'');
  if(nz(u.pathname)===nz(location.pathname)){if(!u.hash){e.preventDefault();glide(0);closeMenus()}return}
  if(RM)return;
  e.preventDefault();navigate(u.href)
@@ -467,8 +468,11 @@ addEventListener('hashchange',()=>{if(vlb.classList.contains('on'))vgClose()});
 document.addEventListener('loadedmetadata',e=>{const v=e.target,c=v.closest&&v.closest('.vph .vtime')?null:v.closest&&v.closest('.vph');if(!c||!isFinite(v.duration))return;const t=c.querySelector('.vtime');if(t&&t.lastChild){const d=Math.round(v.duration);t.lastChild.textContent=' '+Math.floor(d/60)+':'+String(d%60).padStart(2,'0')}},true);
 document.addEventListener('submit',e=>{if(!e.target.classList.contains('fm'))return;e.preventDefault();const fm=e.target;
  if(!fm.checkValidity()){const bad=fm.querySelector(':invalid');bad&&bad.focus();fm.reportValidity&&fm.reportValidity();return}
- const d=new FormData(fm);
- location.href=`mailto:sales@charigangroup.com?subject=${encodeURIComponent('Site visit enquiry – '+(d.get('pr')||'General'))}&body=${encodeURIComponent(`Name: ${d.get('fn')} ${d.get('ln')}\nPhone: ${d.get('ph')}\nEmail: ${d.get('em')}\nProject: ${d.get('pr')}\n\n${d.get('msg')}`)}`});
+ const d=new FormData(fm),v=k=>(d.get(k)||'').toString().trim()||'-';
+ const name=((d.get('fn')||'')+' '+(d.get('ln')||'')).trim();
+ const msg=`Hello Charigan Group, I would like to enquire about a site visit.\n\nName: ${name}\nPhone: ${v('ph')}\nEmail: ${v('em')}\nPreferred project: ${v('pr')}\nMessage: ${v('msg')}`;
+ const url=WA+'?text='+encodeURIComponent(msg);
+ const w=window.open(url,'_blank','noopener');if(!w)location.href=url});
 function prefill(){let pr=null;try{pr=sessionStorage.getItem('pr')}catch(_){}
  if(!pr){const cp=PA.find(p=>p.id===current);if(cp)pr=cp.n}
  if(pr){$$('select[name=pr]').forEach(s=>s.value=pr);try{sessionStorage.removeItem('pr')}catch(_){}}}

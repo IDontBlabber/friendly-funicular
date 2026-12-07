@@ -22,6 +22,9 @@ FILES
   assets/app.js        site scripts (linked from every page)
   assets/videos.css    styling for videos/index.html
   assets/images/       logo, favicon and photos
+  assets/brochures/    Sri-Shiva-Kuteera-Brochure.pdf (download) and shiva/page-01..16.jpg
+                       (page images used by the on-page brochure viewer). To replace the
+                       brochure, swap the PDF and re-export the page images at 1240px wide.
   sitemap.xml, robots.txt, vercel.json
 
 vercel.json turns on clean URLs: on Vercel the address bar shows /about, /projects,

@@ -1,5 +1,8 @@
 
 /* ---------- Supplied local photographs (embedded) ---------- */
+const OFFN=Array.from({length:8},(_,i)=>'assets/images/office-'+(i+1)+'.jpg');
+const RAMA_IMG=Array.from({length:5},(_,i)=>'assets/images/rama-'+(i+1)+'.jpg');
+const KR=Array.from({length:10},(_,i)=>'assets/images/krishna-'+(i+1)+'.jpg');
 const P2=Array.from({length:11},(_,i)=>'assets/images/ranga-phase2-'+(i+1)+'.jpg');
 const ROUTE=document.body.dataset.route||'home';
 const IMG={ranga:'assets/images/ranga.jpg',vishnu:'assets/images/vishnu.jpg',krishna:'assets/images/krishna.jpg',rama:'assets/images/rama.jpg',plots:'assets/images/plots.webp',reception:'assets/images/reception.jpg',logo:'assets/images/logo.png',logow:'assets/images/logo-white.png'};
@@ -14,6 +17,7 @@ const VGN=18,VGSRC=i=>'videos/video'+(i+1)+(i===0?'.mov':'.mp4');
 const VIDS=v=>`<div class="lvid-grid">${v.map(x=>`<figure class="lvid rv"><video controls playsinline preload="none" poster="${x.poster}"><source src="${x.src}" type="video/mp4"></video><figcaption>${x.t}</figcaption></figure>`).join('')}</div>`;
 const SHIVA_GAL=['assets/images/shiva-1.jpg','assets/images/shiva-2.jpg','assets/images/shiva-3.jpg','assets/images/shiva-4.jpg','assets/images/shiva-5.jpg','assets/images/shiva-6.jpg','assets/images/shiva-7.jpg','assets/images/shiva-8.jpg','assets/images/shiva-9.jpg'];
 const SHIVA_PLAN='assets/images/shiva-master-plan.jpg';
+const SHIVA_BRO={base:'assets/brochures/shiva/page-',n:16,pdf:'assets/brochures/Sri-Shiva-Kuteera-Brochure.pdf',cover:'assets/brochures/shiva/cover.jpg',size:'13 MB',thumbs:[2,4,5,12],desc:'The complete Sri Shiva Kuteera brochure: setting, plot sizes, approvals, location map, master plan, progress photographs and a profile of our Chairman.'};
 const SHANKARA_GAL=['assets/images/shankara-1.jpg','assets/images/shankara-2.jpg','assets/images/shankara-3.jpg','assets/images/shankara-4.jpg','assets/images/shankara-5.jpg','assets/images/shankara-6.jpg','assets/images/shankara-7.jpg','assets/images/shankara-8.jpg','assets/images/shankara-9.jpg'];
 const F=a=>a.map(x=>M('f8cafb_'+x+'~mv2.jpg')),S=a=>a.map(x=>M('3aeb7b_'+x+'~mv2.jpeg'));
 const AER=M('f8cafb_6b9d19d4ad864dd695b66389e187a94e~mv2.jpg'),PLAN=M('f8cafb_a202ea36fdd3484c897f435ce04fa88b~mv2.png');
@@ -25,17 +29,17 @@ const NEARC=['Nandi Medical Institute','ISHA Foundation- Naga Mantapa','Nandhi H
 const NH=['Nandi Medical Institute','ISHA Foundation – Naga Mantapa','Nandi Hills'];
 const AIR=['Srinivasa Sagara Dam','Sri Sathya Sai Sarla Memorial Hospital','Kempegowda International Airport','KIADB'];
 const P=[
-{id:'srikrishnakuteera',noPlan:1,n:'Sri Krishna Kuteera',loc:'Peresandra, Chikkaballapur',img:M('f8cafb_5c563c37e6874adb82b48cc834c10e1a~mv2.jpg'),detailImg:IMG.krishna,acre:'50 Acres',ap:'D.C converted with DTCP Approval with individual E Katha Registered.',
+{id:'srikrishnakuteera',noPlan:1,n:'Sri Krishna Kuteera',loc:'Peresandra, Chikkaballapur',img:KR[0],detailImg:IMG.krishna,acre:'50 Acres',ap:'D.C converted with DTCP Approval with individual E Katha Registered.',
  t:'Premium Residential Villa Plots & Studio Villas Project for sale at Peresandra.',tag:'(Affordable price of 16.99 lakhs per Studio Villa)',
  ov:['Premium Residential Villa Plots Project and Studio villas with all Modern Amenities & facilities, located 1km from NH7 with a proposed Modern Club House, Lap of nature, Surrounded mountain views, with great connectivity. Lush green surroundings with a panoramic for a pollution-free environment.','International airport, national highways, state highways (The city of Chikkaballapur has well connected prominent highways. Four laned NH- 44, National Highway 69 (India) and State Highway 74 (Karnataka) are the three major highways passing through the city.)'],
  am:CH,near:NEARC,
- gal:F(['63b8548f16224282938288673afe3e35','41e491b531314934a512d508a9425d31','8bbb81bdd9fe40cca5c891a40bdb4dee','6aebe61b48394972a8f3e78763f067a8','8db33ecf6b364265ac09160347291e6a','bd3e581026b945ccb259bf194f559a06','89d9f0b31c2b45a0af0eb76a80e28754','ec7303eb4b1d4e5e846d757e550f1072','9fbe61c276f9426ba49a46c3c6b97af6','8ee6e9985a504299864c4fc22ae68c09','917c8c611ef54c1caa4f23d465ee3c11']),
+ gal:KR,
  legal:['Crystal clear paperwork for hassle-free registration','Ready-to-construct, plotted development, Studio Villas']},
-{id:'sriramakuteera',noPlan:1,n:'Sri Rama Kuteera',loc:'NH 7, Peresandra, Chikkaballapur',img:M('f8cafb_46c772f63f554cb69fcc844aa8cd0c57~mv2.jpg'),detailImg:IMG.rama,acre:'30 Acres',ap:'D.C converted, DTCP Approval with individual E Katha Registered.',
+{id:'sriramakuteera',noPlan:1,n:'Sri Rama Kuteera',loc:'NH 7, Peresandra, Chikkaballapur',img:RAMA_IMG[1],detailImg:IMG.rama,acre:'30 Acres',ap:'D.C converted, DTCP Approval with individual E Katha Registered.',
  t:'Residential Plots on NH 7 at Peresandra of Chikkaballapur',tag:'Residential Plots for sale on NH 7 at Peresandra of Chikkaballapur',
  ov:['A Premium residential project right on NH-07 (Bangalore to Hyderabad) Highway near Bangalore International Airport. Located in the burgeoning growth corridor of North Bangalore, adjacent to Government Medical College and Multi Speciality Hospital @ Peresandra.','International airport, national highways, state highways (The city of Chikkaballapur has well connected prominent highways. Four laned NH- 44, National Highway 69 (India) and State Highway 74 (Karnataka) are the three major highways passing through the city.)'],
  am:BASIC,near:NEARC,
- gal:F(['7430a753357d471e85b8962a11d613dd','46c772f63f554cb69fcc844aa8cd0c57','e32ba23e458a470b9f49f8252962c013','8ca54f281f2149689f8738ba8ae1024e','6524ae950da84d4cbf05d8c2d2e6a04b']),
+ gal:RAMA_IMG,
  legal:['Crystal clear paperwork for hassle-free registration','Ready-to-construct plotted development']},
 {id:'srirangakuteera',n:'Sri Ranga Kuteera',loc:'Chikkaballapur',img:RANGA_PHOTO,acre:'40 Acres',ap:'D.C converted with CUDA approval and RERA Registered.',
  t:'Residential Plots at Chikkaballapur',tag:'Residential Plots for sale at Chikkaballapur, Rural Bangalore.',
@@ -55,7 +59,7 @@ const P=[
  t:'A Premium Residential Villa Plots Project',tag:'Situated on national Highway Bangalore - Hyderabad | Chikkaballapur District',
  ov:['The Most Premium and Highly Attractive Residential Plotted Development in Chikkaballapura, spread across a lush green landscape.','Discover Sri Vishnu Kuteera, an exclusive residential plotted development nestled amidst the serene and picturesque surroundings of Chikkaballapur District. This premium project offers thoughtfully planned residential plots that are ideal for immediate construction and promise excellent appreciation potential.','The project has successfully completed all development works and is ready for registration with individual E-Khata, ensuring a smooth and hassle-free ownership process.','Strategically located on the National Highway connecting Bengaluru and Hyderabad, Sri Vishnu Kuteera offers outstanding connectivity, excellent visibility, and easy accessibility. Whether you are looking to build your dream home or make a rewarding investment, this project presents a lucrative opportunity with strong potential for high rental income and an excellent return on investment (ROI).','Sri Vishnu Kuteera is more than just a residential layout – it’s a well-thought-out community that balances nature with infrastructure, location with convenience, and investment with lifestyle.'],
  am:[...BASIC,'Color Stamped Roads','Majestic Grand Arch Entrance','Secured Community','Lush Greenery with Planter Boxes','Direct Access to National Highway','Underground Cabling System'],near:NEARC,gal:[M('3aeb7b_fab0e62af63c4c52b902f15e5e30fb56f003.jpg'),M('3aeb7b_60a2a2ad4044411e9ff8a6333b7b927df003.jpg'),M('3aeb7b_649291a09c644f1c939d207ad46ffc92~mv2.jpeg'),M('3aeb7b_cb68746809294f68b73437e160c9762f~mv2.jpeg'),M('3aeb7b_614eaf529d26428099fe5292a2b2a189~mv2.jpeg'),M('3aeb7b_e371d99176b24641ba6b462f33454a53~mv2.jpeg'),M('3aeb7b_0fe18c7c4ab64a3792570494055c2ad0~mv2.jpeg')],noPlan:1,legal:['Crystal clear paperwork for hassle-free registration']},
-{id:'srishivakuteera',plan:SHIVA_PLAN,n:'Sri Shiva Kuteera',loc:'Tumkur Nelamangala Highway',img:M('3aeb7b_e61415fb27d148e2aaa8ca22816f1ace~mv2.jpeg'),acre:'8.15 Acres · 151 Plots',ap:'Approved by Magadi Planning Authority (MPA) & RERA Registered',
+{id:'srishivakuteera',plan:SHIVA_PLAN,bro:SHIVA_BRO,n:'Sri Shiva Kuteera',loc:'Tumkur Nelamangala Highway',img:M('3aeb7b_e61415fb27d148e2aaa8ca22816f1ace~mv2.jpeg'),acre:'8.15 Acres · 151 Plots',ap:'Approved by Magadi Planning Authority (MPA) & RERA Registered',
  t:'A Premium Residential Plotted Development',tag:'City Within Reach. Nature at Your Doorstep',
  ov:['Sri Shiva Kuteera is a thoughtfully planned residential plotted development by Charigan Group, located at Soluru, Kunigal Road, near the iconic Shivagange Hill. Spread across 8.15 acres, the project offers 151 premium residential plots in a peaceful setting surrounded by natural beauty. Designed for both homeowners and investors, it offers the perfect balance of peaceful surroundings and excellent road connectivity, ideal for building your dream home or investing in the fast-growing Tumakuru corridor.','Development nearing completion, Ready for registration.'],
  am:BASIC,near:['Shivagange Hill','Shree Siddaganga Mutt','Kunigal','Soluru','Markonahalli Dam','Siddaganga Hospital & Research Centre','NH-75 (Bengaluru–Mangaluru Highway)','Kempegowda International Airport','KIADB'],
@@ -178,7 +182,7 @@ ${philosophy()}
 <section class="sec tsec"><div class="wrap">${sh('Testimonials','Here’s What Our Clients Say')}</div><div class="tm rv"><div class="tm-track">${[0,1].map(k=>`<div class="tm-set"${k?' aria-hidden="true"':''}>${[...TESTS,...TESTS].map(t=>`<blockquote class="tm-c"><span class="q" aria-hidden="true">“</span><p>${t[0]}</p><cite><b>${t[1]}</b> · Client Review</cite></blockquote>`).join('')}</div>`).join('')}</div></div></section>
 
 <section class="sec bg-ivory ogal" id="homeScrollGallery" style="overflow:hidden"><div class="wrap"><div class="sh-row" style="margin-bottom:clamp(36px,4vw,56px)">${sh('Office Gallery','A moving look at Charigan Group')}<a class="tl rv" href="#gallery">Open gallery <span class="ar">→</span></a></div></div>
-<div class="hs"><div class="hs-track gal-scope" id="og">${OFF.map(s=>`<figure class="hs-card"><div class="ph"><img src="${SZ(s,900)}" alt="Charigan Group office and projects" loading="lazy" decoding="async"></div></figure>`).join('')}</div>${hsCtl('og')}</div>
+<div class="hs"><div class="hs-track gal-scope" id="og">${OFFN.map(s=>`<figure class="hs-card"><div class="ph"><img src="${SZ(s,900)}" alt="Charigan Group office and projects" loading="lazy" decoding="async"></div></figure>`).join('')}</div>${hsCtl('og')}</div>
 <div class="wrap" style="margin-top:clamp(80px,9vw,130px)">${videoBlock('Office Video Gallery','A closer look at Charigan Group.','')}</div>
 <div class="wrap vgal"><div class="sh rv" style="margin:0"><span class="eyebrow">Video Gallery</span><h2>Watch our projects</h2></div><div class="vgal-grid">${vgCards(0,8)}</div><div class="vgal-more rv"><a class="btn" href="#gallery/videos">Explore more videos <span class="ar">→</span></a></div></div></section>
 
@@ -205,7 +209,7 @@ R.projects=()=>ban(M('f8cafb_b68cba7d7cf24148a5518aa8263d0522~mv2.jpg'),'Our Pro
 `<section class="sec" id="list"><div class="wrap">${sh('All Projects','All Projects','Each layout has its own setting, approvals and amenities.').replace('<span class="eyebrow">All Projects</span>','<span class="eyebrow">The Kuteera collection</span>')}<div class="stg"><div class="stg-c">${PA.map((p,i)=>i%2?'':pcard(p,i,true).replace('style="--i:','style="order:'+i+';--i:')).join('')}</div><div class="stg-c stg-b" data-par="-.07">${PA.map((p,i)=>i%2?pcard(p,i,true).replace('style="--i:','style="order:'+i+';--i:'):'').join('')}</div></div></div></div></section>`+
 enquiry('Not sure which project suits you?','Tell us what you are looking for and our team will suggest the right layout and arrange a free site visit.');
 
-R.gallery=()=>{const G={Office:OFF,...Object.fromEntries(PA.filter(p=>p.gal.length).map(p=>[p.n,p.gal]))};window._G=G;
+R.gallery=()=>{const G={Office:OFFN,...Object.fromEntries(PA.filter(p=>p.gal.length).map(p=>[p.n,p.gal]))};window._G=G;
  return ban(OFF[2],'Gallery','Office and project photographs.',['Gallery'],'short')+`<section class="sec"><div class="wrap"><div class="tabs rv" id="tabs" role="tablist">${Object.keys(G).map((k,i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${i?'false':'true'}">${k}</button>`).join('')}</div><div class="gal" id="gal"></div><div id="galVid" style="margin-top:clamp(28px,3vw,44px)"></div></div></section><section class="sec bg-ivory"><div class="wrap">${videoBlock('Office Video Gallery','Office Video Gallery','A closer look at Charigan Group.')}</div></section><section class="sec" id="videos"><div class="wrap vgal" style="margin-top:0"><div class="sh rv" style="margin:0"><span class="eyebrow">Video Gallery</span><h2>Watch our projects</h2></div><div class="vgal-grid">${vgCards(0,18)}</div></div></section>`};
 
 const PP_SECT=['What information do we collect?','How Do We Use The Information We Collect?','How Do We Use Your Email Address?','How Long Do We Keep Your Information?','How Do We Protect Your Information?','Definitions and key terms','Contact Us'];
@@ -252,11 +256,13 @@ R.contact=()=>ban(OFF[4],'Contact','We would love to hear from you.',['Contact']
 <div class="ct-card rv">${form('Learn More')}</div></div></section>
 <section class="sec tight bg-ivory"><div class="wrap"><div class="sh-row" style="margin-bottom:36px">${sh('Our Projects','Explore a project')}<a class="tl rv" href="#projects">View all projects <span class="ar">→</span></a></div><div class="qp">${PA.map((p,i)=>`<a class="mega-card rv" style="--i:${i}" href="#${p.id}"><div class="ph"><img src="${pimg(p,600)}" alt="" loading="lazy" decoding="async">${isSold(p)?'<span class="tag">Sold Out</span>':''}</div><b>${p.n}</b><small>${p.loc}</small></a>`).join('')}</div></div></section>`;
 
+const BEYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',BDL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const BRO=p=>{const b=p.bro,fn=b.pdf.split('/').pop(),pg=k=>b.base+pad2(k+1)+'.jpg';return `<section class="sec" id="bro"><div class="wrap bro" data-bro="${b.base}" data-bro-n="${b.n}" data-bro-pdf="${b.pdf}" data-bro-t="${p.n} Brochure"><button type="button" class="bro-cover rv" data-bro-open="0" aria-label="View the ${p.n} brochure"><span class="bro-book"><img src="${b.cover}" alt="${p.n} brochure cover" width="720" height="1018" loading="lazy" decoding="async"></span><span class="chip bro-chip">${BEYE} View brochure</span></button><div class="bro-tx"><div class="sh rv"><span class="eyebrow">Project Journal</span><h2>Project Brochure</h2><p>${b.desc}</p></div><ul class="bro-meta rv"><li><b>${b.n}</b><span>Pages</span></li><li><b>A4</b><span>Format</span></li><li><b>PDF</b><span>${b.size}</span></li></ul><div class="bro-pages rv" aria-hidden="true">${b.thumbs.map(k=>`<button type="button" tabindex="-1" data-bro-open="${k}"><img src="${pg(k)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div><div class="btns rv"><button type="button" class="btn" data-bro-open="0">${BEYE} View Brochure</button><a class="btn ghost" href="${b.pdf}" download="${fn}">${BDL} Download PDF</a></div></div></div></section>`};
 /* ---------- project page ---------- */
 function proj(p,i){const nx=PA[(i+1)%PA.length],pv=PA[(i+PA.length-1)%PA.length],sold=isSold(p);
  const hl=p.hl||[['Approvals',p.ap],['Dimensions',p.dim||'30*40, 30*50, 40*60 and others'],['Bank Loan','Loans Approved by Major Banks.'],...(p.hl4?[['Amenities','Loaded with modern and Major Amenities and Facilities']]:[])];
  const hasExt=p.acre&&p.acre!=='Call for details';
- const secs=[['ov','Overview'],['hl','Highlights'],...(p.am.length?[['am','Amenities']]:[]),...(p.near.length?[['loc','Location']]:[]),['legal','Legal & Status'],...(p.about?[['region',p.about[0].length<24?p.about[0]:'About']]:[]),...(p.gal.length?[['gal','Gallery']]:[]),...(p.noPlan?[]:[['plan','Master Plan']]),['enq','Enquire']];
+ const secs=[['ov','Overview'],['hl','Highlights'],...(p.am.length?[['am','Amenities']]:[]),...(p.near.length?[['loc','Location']]:[]),['legal','Legal & Status'],...(p.about?[['region',p.about[0].length<24?p.about[0]:'About']]:[]),...(p.gal.length?[['gal','Gallery']]:[]),...(p.noPlan?[]:[['plan','Master Plan']]),...(p.bro?[['bro','Brochure']]:[]),['enq','Enquire']];
  const book=sold?'<span class="btn" aria-disabled="true">Sold Out</span>':`<a class="btn" href="#${p.id}/enq" data-pr="${p.n}">Book a free Site Visit <span class="ar">→</span></a>`;
  return `<section class="p-hero"><div class="ban-img" data-par=".22"><img src="${pimg(p,1920)}" alt="${p.n}" fetchpriority="high" decoding="async"></div><a class="back-pill fade-up" href="#projects" data-back>${AL.replace('<svg','<svg width="14" height="14"')} All Projects</a>
 <div class="wrap"><div class="p-hero-c"><nav class="crumbs fade-up" aria-label="Breadcrumb"><a href="#home">Home</a><span><a href="#projects">Projects</a></span><span>${p.n}</span></nav>${sold?'<span class="soldtag fade-up">Sold Out</span>':''}<span class="eyebrow fade-up" style="--i:1">${p.loc}</span><h1><span class="ln"><span>${p.n}</span></span></h1><p class="pt fade-up" style="--i:2">${p.t}</p><p class="ptag fade-up" style="--i:3">${p.tag}</p><div class="btns fade-up" style="--i:4">${book}<a class="btn light" href="${TELH}">Call ${TEL}</a></div></div></div>
@@ -264,7 +270,7 @@ function proj(p,i){const nx=PA[(i+1)%PA.length],pv=PA[(i+PA.length-1)%PA.length]
 <div class="psub" id="psub"><div class="wrap"><b>${p.n}</b><nav aria-label="${p.n} sections">${secs.map(s=>`<a href="#${p.id}/${s[0]}" data-s="${s[0]}">${s[1]}</a>`).join('')}</nav>${sold?'':`<a class="btn" href="#${p.id}/enq" data-pr="${p.n}">Enquire</a>`}</div></div>
 
 <section class="sec" id="ov"><div class="wrap ov"><div class="ov-tx"><span class="eyebrow rv">Overview</span><h2 class="rv">Over View</h2>${hasExt?`<div class="ext rv"><b>${p.acre}</b><span>Extent of Land : ${p.acre}</span></div>`:''}<div class="ov-copy rv">${(Array.isArray(p.ov)?p.ov:[p.ov]).map(t=>`<p>${t}</p>`).join('')}</div></div>
-<aside class="ov-card rv"><h4>At a glance</h4><dl class="dl"><div><dt>Project</dt><dd>${p.n}</dd></div><div><dt>Location</dt><dd>${p.loc}</dd></div>${p.acre?`<div><dt>Extent</dt><dd>${p.acre}</dd></div>`:''}<div><dt>Approvals</dt><dd>${p.ap}</dd></div>${sold?'<div><dt>Status</dt><dd>Sold Out</dd></div>':''}</dl><div class="call"><h4>Talk to sales</h4><a href="${TELH}">${TEL}</a><a href="mailto:${MAIL}">${MAIL}</a></div><div class="btns">${sold?'<span class="btn" aria-disabled="true">Sold Out</span>':`<a class="btn" href="#${p.id}/enq" data-pr="${p.n}">Book a Site Visit</a>`}<a class="btn ghost" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div></aside></div></section>
+<aside class="ov-card rv"><h4>At a glance</h4><dl class="dl"><div><dt>Project</dt><dd>${p.n}</dd></div><div><dt>Location</dt><dd>${p.loc}</dd></div>${p.acre?`<div><dt>Extent</dt><dd>${p.acre}</dd></div>`:''}<div><dt>Approvals</dt><dd>${p.ap}</dd></div>${sold?'<div><dt>Status</dt><dd>Sold Out</dd></div>':''}</dl><div class="call"><h4>Talk to sales</h4><a href="${TELH}">${TEL}</a><a href="mailto:${MAIL}">${MAIL}</a></div><div class="btns">${sold?'<span class="btn" aria-disabled="true">Sold Out</span>':`<a class="btn" href="#${p.id}/enq" data-pr="${p.n}">Book a Site Visit</a>`}<a class="btn ghost" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div>${p.bro?`<a class="tl bro-link" href="${p.bro.pdf}" download="${p.bro.pdf.split('/').pop()}">Download brochure (PDF) <span class="ar">→</span></a>`:''}</aside></div></section>
 
 <section class="sec bg-ivory" id="hl"><div class="wrap">${sh('Why '+p.n,'Project Highlights')}<div class="xp">${hl.map((h,k)=>`<div class="xp-i rv${k?'':' on'}" tabindex="0" style="--i:${k}"><img src="${SZ(HLI[k],1100)}" alt="" loading="lazy" decoding="async"><div class="xp-tx"><span class="num">${pad2(k+1)}</span><small>${h[0]}</small><p>${h[1]}</p></div></div>`).join('')}</div>${p.facts?`<div class="kv rv">${p.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>`:''}</div></section>
 
@@ -285,6 +291,8 @@ ${p.gal.length?`<section class="sec ${p.about?'bg-ivory':''}" id="gal"><div clas
 <div class="pg-thumbs" id="pgThumbs">${p.gal.map((s,k)=>`<button type="button" class="pg-t${k?'':' on'}" data-k="${k}" aria-label="Show photo ${k+1}"><img src="${SZ(s,320)}" alt="${p.n}" loading="lazy" decoding="async"></button>`).join('')}</div></div>${p.vid?`<div style="margin-top:clamp(28px,3vw,44px)">${VIDS(p.vid)}</div>`:''}</div></section>`:''}
 
 ${!p.noPlan?`<section class="sec ${p.about&&p.gal.length?'':'bg-ivory'}" id="plan"><div class="wrap plan-wrap"><div>${sh('Layout','Master Plan',p.n+' master plan. Click the plan to view it full screen.')}</div><div class="plan rv" id="frame"><img src="${SZ(p.plan||PLAN,1800)}" alt="${p.n} master plan" loading="lazy" decoding="async"></div></div></section>`:''}
+
+${p.bro?BRO(p):''}
 
 ${enquiry('Learn More','Speak to our team about '+p.n+'.','Book a free Site Visit',p.n)}
 <section class="sec tight"><div class="wrap pn"><a href="#${pv.id}"><small>Previous project</small><b>${pv.n}</b></a><a class="mid" href="#projects" data-back><small>Back to</small><b>All Projects</b></a><a href="#${nx.id}"><small>Next project</small><b>${nx.n}</b></a></div></section>`}
@@ -478,3 +486,38 @@ function prefill(){let pr=null;try{pr=sessionStorage.getItem('pr')}catch(_){}
  if(pr){$$('select[name=pr]').forEach(s=>s.value=pr);try{sessionStorage.removeItem('pr')}catch(_){}}}
 new MutationObserver(prefill).observe(app,{childList:true});
 go();prefill();
+
+/* ---------- project brochure viewer (any element with data-bro-open inside a [data-bro] block) ---------- */
+(function(){
+ const ICO={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>',dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="15" height="15" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'};
+ let bv=null,B=null,pg=0,last=null;
+ const src=k=>B.base+String(k+1).padStart(2,'0')+'.jpg';
+ const twoUp=()=>innerWidth>900&&innerWidth>innerHeight*1.15;
+ const spreadOf=k=>{if(!twoUp())return[k];if(k===0)return[0];if(k===B.n-1&&B.n%2===0)return[k];const a=k%2?k:k-1;return a+1<B.n?[a,a+1]:[a]};
+ function build(){bv=document.createElement('div');bv.className='bv';bv.id='bv';bv.setAttribute('role','dialog');bv.setAttribute('aria-modal','true');bv.setAttribute('aria-label','Brochure viewer');
+  bv.innerHTML=`<div class="bv-bar"><div class="bv-t"><small>Brochure</small><span id="bvT"></span></div><span class="bv-cnt" id="bvC"></span><a class="bv-dl" id="bvD" download>${ICO.dl}<span>Download PDF</span></a><button type="button" class="bv-x" id="bvX" aria-label="Close brochure">${ICO.x}</button></div><div class="bv-stage"><button type="button" class="bv-nav bv-prev" id="bvP" aria-label="Previous page">${ICO.l}</button><div class="bv-spread" id="bvS"></div><button type="button" class="bv-nav bv-next" id="bvN" aria-label="Next page">${ICO.r}</button></div><div class="bv-thumbs" id="bvTh"></div>`;
+  document.body.appendChild(bv);
+  bv.querySelector('#bvX').onclick=close;bv.querySelector('#bvP').onclick=()=>step(-1);bv.querySelector('#bvN').onclick=()=>step(1);
+  bv.querySelector('#bvTh').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};
+  bv.querySelector('.bv-stage').addEventListener('click',e=>{if(e.target.classList.contains('bv-stage')||e.target.id==='bvS')close()});
+  let x0=null;const S=bv.querySelector('#bvS');
+  S.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  S.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)step(d<0?1:-1)},{passive:true});
+  addEventListener('resize',()=>{if(bv.classList.contains('on'))show(pg,true)})}
+ function show(k,force){k=Math.max(0,Math.min(B.n-1,k));const sp=spreadOf(k),S=bv.querySelector('#bvS');
+  if(!force&&S.dataset.k===sp.join(','))return;pg=sp[0];S.dataset.k=sp.join(',');S.classList.toggle('two',sp.length===2);
+  S.innerHTML=sp.map(i=>`<img src="${src(i)}" alt="${B.t} – page ${i+1}" decoding="async">`).join('');
+  S.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ld');if(im.complete&&im.naturalWidth)ok();else{im.onload=ok;im.onerror=ok}});
+  bv.querySelector('#bvC').textContent=sp.length===2?`${sp[0]+1}–${sp[1]+1} / ${B.n}`:`${sp[0]+1} / ${B.n}`;
+  bv.querySelector('#bvP').disabled=sp[0]===0;bv.querySelector('#bvN').disabled=sp[sp.length-1]>=B.n-1;
+  bv.querySelectorAll('#bvTh button').forEach((b,i)=>{const on=sp.includes(i);b.classList.toggle('on',on);if(on&&i===sp[0]){const t=b.parentElement;t.scrollTo({left:b.offsetLeft-t.clientWidth/2+b.offsetWidth,behavior:'smooth'})}});
+  [sp[0]-2,sp[0]-1,sp[sp.length-1]+1,sp[sp.length-1]+2].forEach(i=>{if(i>=0&&i<B.n)new Image().src=src(i)})}
+ function step(d){const sp=spreadOf(pg);show(d>0?sp[sp.length-1]+1:sp[0]-1)}
+ function open(box,k){B={base:box.dataset.bro,n:+box.dataset.broN,pdf:box.dataset.broPdf,t:box.dataset.broT||'Brochure'};if(!bv)build();
+  last=document.activeElement;bv.querySelector('#bvT').textContent=B.t;const d=bv.querySelector('#bvD');d.href=B.pdf;d.setAttribute('download',B.pdf.split('/').pop());
+  bv.querySelector('#bvTh').innerHTML=Array.from({length:B.n},(_,i)=>`<button type="button" data-k="${i}" aria-label="Go to page ${i+1}"><img src="${src(i)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+  bv.querySelector('#bvS').dataset.k='';bv.classList.add('on');document.body.style.overflow='hidden';show(k||0,true);bv.querySelector('#bvX').focus({preventScroll:true})}
+ function close(){if(!bv)return;bv.classList.remove('on');document.body.style.overflow='';if(last&&last.focus)last.focus({preventScroll:true})}
+ document.addEventListener('click',e=>{const o=e.target.closest('[data-bro-open]');if(!o)return;const box=o.closest('[data-bro]');if(!box)return;e.preventDefault();open(box,+o.dataset.broOpen)});
+ addEventListener('keydown',e=>{if(!bv||!bv.classList.contains('on'))return;if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='ArrowRight'||e.key==='PageDown')step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(B.n-1)},true);
+})();

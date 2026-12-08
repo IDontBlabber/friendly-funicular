@@ -124,7 +124,7 @@ const pimg=(p,w)=>SZ(p.img,w);
 const pcard=(p,i,long)=>`<a class="cd rv" style="--i:${i%3}" href="#${p.id}"><div class="ph"><img src="${pimg(p,1100)}" alt="${p.n}" loading="lazy" decoding="async">${isSold(p)?'<span class="chip chip-tl">Sold Out</span>':''}${p.acre?`<span class="chip">${p.acre}</span>`:''}</div><div class="bd"><h3>${p.n}</h3><p class="sub">${p.t}</p><p>${p.loc}<br>${p.ap}</p>${long?`<p class="ex">${[].concat(p.ov)[0]}</p>`:''}<span class="km">Know More <span class="ar">→</span></span></div></a>`;
 const opt='<option value=""></option>'+PA.map(p=>`<option>${p.n}</option>`).join('');
 let fid=0;
-const form=t=>{const k=++fid;return`<form class="fm" novalidate><h3>${t}</h3><div class="r2"><label class="fld"><input name="fn" placeholder=" " required autocomplete="given-name"><span>First name <i class="req">*</i></span></label><label class="fld"><input name="ln" placeholder=" " autocomplete="family-name"><span>Last name</span></label></div><div class="r2"><label class="fld"><input name="ph" type="tel" placeholder=" " required autocomplete="tel"><span>Phone <i class="req">*</i></span></label><label class="fld"><input name="em" type="email" placeholder=" " autocomplete="email"><span>Email</span></label></div><label class="fld sel"><select name="pr" aria-label="Preferred project">${opt.replace('<option value=""></option>','<option value="">Select a project</option>')}</select><span>Preferred project</span></label><label class="fld"><textarea name="msg" rows="3" placeholder=" "></textarea><span>Message</span></label><button class="btn" type="submit">Submit <span class="ar">→</span></button><p class="note">Submitting opens WhatsApp with your details already written, ready to send to our sales team. We use your details only to respond to your enquiry.</p></form>`};
+const form=t=>{const k=++fid;return`<form class="fm" action="https://formspree.io/f/xnpvngbp" method="POST" novalidate><input type="hidden" name="_subject" value="New website enquiry - Charigan Group"><div class="hp" aria-hidden="true" style="display:none!important"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div><h3>${t}</h3><div class="r2"><label class="fld"><input name="first_name" placeholder=" " required autocomplete="given-name"><span>First name <i class="req">*</i></span></label><label class="fld"><input name="last_name" placeholder=" " autocomplete="family-name"><span>Last name</span></label></div><div class="r2"><label class="fld"><input name="phone" type="tel" placeholder=" " required autocomplete="tel"><span>Phone <i class="req">*</i></span></label><label class="fld"><input name="email" type="email" placeholder=" " autocomplete="email"><span>Email</span></label></div><label class="fld sel"><select name="project" aria-label="Preferred project">${opt.replace('<option value=""></option>','<option value="">Select a project</option>')}</select><span>Preferred project</span></label><label class="fld"><textarea name="message" rows="3" placeholder=" "></textarea><span>Message</span></label><button class="btn" type="submit">Submit <span class="ar">→</span></button><p class="note">Your enquiry goes straight to our sales team, who will call you back shortly. We use your details only to respond to your enquiry.</p></form>`};
 const sh=(eb,t,sub,cls='')=>`<div class="sh ${cls} rv">${eb?`<span class="eyebrow">${eb}</span>`:''}<h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div>`;
 const contactBlock=()=>`<div class="contact-list"><div><small>Talk to sales</small><a href="${TELH}">${TEL}</a></div><div><small>Email</small><a href="mailto:${MAIL}">${MAIL}</a></div><div><small>WhatsApp</small><a href="${WA}" target="_blank" rel="noopener">Chat with us</a></div></div>`;
 const enquiry=(t,sub,ft='Learn More',eb='Enquire')=>`<section class="sec bg-ivory" id="enq"><div class="wrap"><div class="enq rv"><div class="enq-l">${TOPO}<span class="eyebrow" style="position:relative">${eb}</span><h2 style="position:relative">${t}</h2><p class="lead" style="position:relative">${sub}</p>${contactBlock()}</div><div class="enq-r">${form(ft)}</div></div></div></section>`;
@@ -372,7 +372,7 @@ function setup(r){
  splitHeads();fillSetup();hpSetup();pgSetup();
  $$('.xp').forEach(xp=>{const its=[...xp.children];const on=i=>its.forEach((x,j)=>x.classList.toggle('on',j===i));its.forEach((it,i)=>{it.addEventListener('mouseenter',()=>on(i));it.addEventListener('focus',()=>on(i));it.addEventListener('click',()=>on(i))})});
  $$('.hs-track').forEach(hsSetup);
- if(r==='gallery'){const gal=k=>{const g=$('#gal');g.classList.toggle('n1',_G[k].length===1);g.innerHTML=_G[k].map((s,j)=>`<figure class="rv ${gcls(j,_G[k].length)}" style="--gi:${j%4}"><img src="${SZ(s,1200)}" alt="${k}" loading="lazy" decoding="async"></figure>`).join('');g.querySelectorAll('.rv').forEach(e=>io.observe(e));const pv=PA.find(p=>p.n===k&&p.vid),gv=$('#galVid');gv.innerHTML=pv?VIDS(pv.vid):'';gv.querySelectorAll('.rv').forEach(e=>io.observe(e))};gal('Office');
+ if(r==='gallery'){const BAD=new Set();const gal=k=>{const g=$('#gal');_G[k]=_G[k].filter(x=>!BAD.has(x));g.dataset.k=k;g.classList.toggle('n1',_G[k].length===1);g.innerHTML=_G[k].map((s,j)=>`<figure class="rv ${gcls(j,_G[k].length)}" style="--gi:${j%4}"><img src="${SZ(s,1200)}" alt="${k}" loading="lazy" decoding="async"></figure>`).join('');g.querySelectorAll('.rv').forEach(e=>io.observe(e));g.querySelectorAll('img').forEach((im,j)=>{const s0=_G[k][j];im.onerror=()=>{BAD.add(s0);if(g.dataset.k===k){clearTimeout(g._rt);g._rt=setTimeout(()=>gal(k),60)}}});const pv=PA.find(p=>p.n===k&&p.vid),gv=$('#galVid');gv.innerHTML=pv?VIDS(pv.vid):'';gv.querySelectorAll('.rv').forEach(e=>io.observe(e))};gal('Office');
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');gal(b.textContent)}}
  if($('#psub')){const links=$$('#psub nav a'),map={};links.forEach(a=>map[a.dataset.s]=a);
   subIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map[e.target.id];if(a){a.classList.add('on');const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
@@ -399,7 +399,7 @@ function homeSetup(){
 /* headings rise word by word */
 /* project gallery: one large photo + thumbnail strip */
 let PG=null;
-function pgSetup(){const main=$('#pgMain');if(!main){PG=null;return}const th=$$('#pgThumbs .pg-t');PG={k:0,main,th};
+function pgSetup(){const main=$('#pgMain');if(!main){PG=null;return}$$('#pgThumbs .pg-t img').forEach(im=>{const kill=()=>{const b=im.closest('.pg-t');if(!b||!b.parentNode)return;b.remove();const L=$$('#pgThumbs .pg-t');L.forEach((x,i)=>{x.dataset.k=i;x.setAttribute('aria-label','Show photo '+(i+1))});if(PG){PG.th=L;if(PG.k>=L.length)PG.k=0;const c=$('#pgCnt');if(c)c.textContent=pad2(PG.k+1)+' / '+pad2(L.length)}const n=$('.muted',$('#gal'));if(n)n.textContent=n.textContent.replace(/^\d+ photographs/,L.length+' photographs')};if(im.complete&&!im.naturalWidth&&im.src)kill();else im.addEventListener('error',kill)});const th=$$('#pgThumbs .pg-t');PG={k:0,main,th};
  th.forEach(b=>b.addEventListener('click',()=>pgShow(+b.dataset.k)))}
 function pgShow(n){if(!PG)return;const L=PG.th.length;n=(n+L)%L;if(n===PG.k)return;PG.k=n;const im=PG.th[n].querySelector('img'),src=SZ(im.currentSrc||im.src,1600);
  PG.main.classList.add('sw');const nx=new Image();nx.onload=nx.onerror=()=>{PG.main.src=src;PG.main.alt=im.alt+' photo '+(n+1);requestAnimationFrame(()=>PG.main.classList.remove('sw'))};nx.src=src;
@@ -474,16 +474,24 @@ addEventListener('keydown',e=>{if(!vlb.classList.contains('on'))return;if(e.key=
 addEventListener('hashchange',()=>{if(vlb.classList.contains('on'))vgClose()});
 /* real duration on each card once the thumbnail's metadata loads */
 document.addEventListener('loadedmetadata',e=>{const v=e.target,c=v.closest&&v.closest('.vph .vtime')?null:v.closest&&v.closest('.vph');if(!c||!isFinite(v.duration))return;const t=c.querySelector('.vtime');if(t&&t.lastChild){const d=Math.round(v.duration);t.lastChild.textContent=' '+Math.floor(d/60)+':'+String(d%60).padStart(2,'0')}},true);
-document.addEventListener('submit',e=>{if(!e.target.classList.contains('fm'))return;e.preventDefault();const fm=e.target;
+const FORMSPREE='https://formspree.io/f/xnpvngbp';
+document.addEventListener('submit',async e=>{const fm=e.target;if(!fm.classList||!fm.classList.contains('fm'))return;e.preventDefault();
+ if(fm.dataset.busy)return;
  if(!fm.checkValidity()){const bad=fm.querySelector(':invalid');bad&&bad.focus();fm.reportValidity&&fm.reportValidity();return}
- const d=new FormData(fm),v=k=>(d.get(k)||'').toString().trim()||'-';
- const name=((d.get('fn')||'')+' '+(d.get('ln')||'')).trim();
- const msg=`Hello Charigan Group, I would like to enquire about a site visit.\n\nName: ${name}\nPhone: ${v('ph')}\nEmail: ${v('em')}\nPreferred project: ${v('pr')}\nMessage: ${v('msg')}`;
- const url=WA+'?text='+encodeURIComponent(msg);
- const w=window.open(url,'_blank','noopener');if(!w)location.href=url});
+ let st=fm.querySelector('.fm-st');if(!st){st=document.createElement('p');st.className='fm-st';st.setAttribute('role','status');st.setAttribute('aria-live','polite');fm.querySelector('button[type=submit]').after(st)}
+ const btn=fm.querySelector('button[type=submit]'),lbl=btn.innerHTML,d=new FormData(fm);
+ const pr=(d.get('project')||'').toString().trim(),nm=((d.get('first_name')||'')+' '+(d.get('last_name')||'')).trim();
+ d.set('_subject','Website enquiry'+(pr?' - '+pr:'')+(nm?' from '+nm:''));d.set('page',document.title+' ('+location.href+')');
+ if(!d.get('email'))d.delete('email');
+ fm.dataset.busy=1;btn.disabled=true;btn.innerHTML='Sending…';st.className='fm-st';st.textContent='';
+ try{const r=await fetch(fm.getAttribute('action')||FORMSPREE,{method:'POST',body:d,headers:{Accept:'application/json'}});
+  if(!r.ok){let j={};try{j=await r.json()}catch(_){}throw new Error((j.errors&&j.errors.map(x=>x.message).join(', '))||'Something went wrong')}
+  fm.reset();prefill();st.className='fm-st ok';st.textContent='Thank you'+(nm?', '+nm.split(' ')[0]:'')+'. Your enquiry has been sent – our team will call you back shortly.';
+ }catch(err){st.className='fm-st err';st.innerHTML='Sorry, we could not send your enquiry right now. Please try again, or call <a href="'+TELH+'">'+TEL+'</a> / <a href="'+WA+'" target="_blank" rel="noopener">WhatsApp us</a>.'}
+ finally{delete fm.dataset.busy;btn.disabled=false;btn.innerHTML=lbl}});
 function prefill(){let pr=null;try{pr=sessionStorage.getItem('pr')}catch(_){}
  if(!pr){const cp=PA.find(p=>p.id===current);if(cp)pr=cp.n}
- if(pr){$$('select[name=pr]').forEach(s=>s.value=pr);try{sessionStorage.removeItem('pr')}catch(_){}}}
+ if(pr){$$('select[name=project]').forEach(s=>s.value=pr);try{sessionStorage.removeItem('pr')}catch(_){}}}
 new MutationObserver(prefill).observe(app,{childList:true});
 go();prefill();
 
